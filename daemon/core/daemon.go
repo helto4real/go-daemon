@@ -3,7 +3,6 @@ package core
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"io/ioutil"
 	"os"
 	"path/filepath"
@@ -145,7 +144,7 @@ func (a *ApplicationDaemon) setDefaultSettings() {
 }
 func (a *ApplicationDaemon) checkHassioOptionsConfig() {
 
-	confBytes, err := ioutil.ReadFile(fmt.Sprintf(optionsPath))
+	confBytes, err := ioutil.ReadFile(optionsPath)
 	if err != nil {
 		log.Errorln(err)
 		return
